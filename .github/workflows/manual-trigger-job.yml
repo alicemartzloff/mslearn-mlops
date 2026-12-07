@@ -13,7 +13,9 @@ jobs:
     - name: Check out repo
       uses: actions/checkout@main
     - name: Install az ml extension
-      run: az extension add -n ml -y
+      run: |
+        az extension remove -n ml || true
+        az extension add -n ml --version 2.44.1 --yes
     - name: Azure login
       uses: azure/login@v2
       with:
